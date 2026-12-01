@@ -4,10 +4,8 @@ from typing import Any, List, Optional
 from unittest import mock
 
 from opentelemetry.environment_variables import OTEL_TRACES_EXPORTER
-from opentelemetry.instrumentation.distro import BaseDistro  # type: ignore
-from opentelemetry.sdk._configuration import (
-    _OTelSDKConfigurator,  # pyright: ignore[reportPrivateUsage]
-)
+from opentelemetry.instrumentation.distro import BaseDistro
+from opentelemetry.sdk._configuration import _OTelSDKConfigurator
 from opentelemetry.util.types import Attributes
 from opentelemetry.sdk.resources import (
     Resource,
@@ -57,7 +55,7 @@ class OpenTelemetryContainerConfigurator(_OTelSDKConfigurator):
             "opentelemetry.sdk._configuration.Resource", spec=Resource
         ) as MockedResource:
             MockedResource.create = self._mocked_resource_create
-            return super()._configure(**kwargs)  # pyright: ignore[reportUnknownMemberType]
+            return super()._configure(**kwargs)
 
 
 class OpenTelemetryContainerDistro(BaseDistro):
